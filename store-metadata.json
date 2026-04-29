@@ -1,0 +1,84 @@
+{
+  "app": {
+    "publicName": "ForFutureMe",
+    "shortName": "FutureMe",
+    "bundleId": "com.forfutureme.app",
+    "sku": "forfutureme-001",
+    "category": {
+      "applePrimary": "Lifestyle",
+      "appleSecondary": "Photo & Video",
+      "googlePrimary": "Lifestyle"
+    },
+    "ageRatingRecommendation": "12+",
+    "distribution": "Worldwide where legally supported",
+    "defaultLanguage": "fr",
+    "supportedLanguages": ["fr", "en", "zh", "hi", "es"]
+  },
+  "storeListing": {
+    "subtitle": "Messages to Tomorrow",
+    "shortDescription": {
+      "fr": "Enregistre un message vidéo ou vocal pour ton futur toi.",
+      "en": "Record a voice or video message for your future self.",
+      "zh": "为未来的自己录制语音或视频留言。",
+      "hi": "अपने भविष्य के लिए वॉइस या वीडियो संदेश रिकॉर्ड करें।",
+      "es": "Graba voz o video para tu yo futuro."
+    },
+    "keywords": [
+      "future message",
+      "time capsule",
+      "voice memory",
+      "video legacy",
+      "family vault",
+      "descendants",
+      "memories"
+    ]
+  },
+  "privacy": {
+    "privacyPolicyUrl": "https://forfutureme.app/privacy",
+    "privacyChoicesUrl": "https://forfutureme.app/privacy-choices",
+    "supportEmail": "privacy@forfutureme.app",
+    "dataTypes": [
+      "name",
+      "dateOfBirth",
+      "audioData",
+      "videoData",
+      "freeformText",
+      "purchaseHistory",
+      "accountIdentifier"
+    ],
+    "permissions": ["camera", "microphone", "notifications"],
+    "retention": "Until user deletion, scheduled delivery, or legal retention requirement",
+    "deletion": "In-app account and capsule deletion must be available before store submission"
+  },
+  "monetization": {
+    "model": "freemium",
+    "plans": [
+      {
+        "id": "free",
+        "label": "3 capsules, local reminders"
+      },
+      {
+        "id": "premium",
+        "label": "Encrypted cloud capsules, HD video, delivery proofs"
+      },
+      {
+        "id": "family",
+        "label": "Shared family vault, verified heirs, long-term storage"
+      }
+    ],
+    "storePurchases": ["subscription.monthly", "subscription.yearly", "capsule.extra.storage"]
+  },
+  "releaseChecklist": [
+    "Create Apple Developer and Google Play Console accounts",
+    "Register bundle ID and package name",
+    "Add camera and microphone purpose strings",
+    "Publish privacy policy and terms on public URLs",
+    "Complete Apple privacy nutrition labels",
+    "Complete Google Play Data Safety",
+    "Configure age rating questionnaires",
+    "Add account deletion and data export",
+    "Add moderation/reporting if capsules become shareable between users",
+    "Prepare localized screenshots and store descriptions",
+    "Run TestFlight and Google internal testing before public release"
+  ]
+}

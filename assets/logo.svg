@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ForFutureMe logo">
+  <rect width="128" height="128" rx="28" fill="#12343b"/>
+  <circle cx="64" cy="64" r="42" fill="#f8f5ef"/>
+  <path d="M40 72c14 18 34 18 48 0M43 56c13-13 29-13 42 0" fill="none" stroke="#d45d4c" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="8" fill="#12343b"/>
+</svg>

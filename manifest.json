@@ -1,0 +1,18 @@
+{
+  "name": "ForFutureMe",
+  "short_name": "FutureMe",
+  "description": "Record voice and video messages for your future self and descendants.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#12343b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12343b" />
+    <title>ForFutureMe</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="ForFutureMe">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" class="brand-mark" />
+          <div>
+            <strong>ForFutureMe</strong>
+            <span data-i18n="tagline">Aujourd'hui parle à demain.</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navigation">
+          <button class="nav-tab active" type="button" data-view-target="record">
+            <span class="icon">●</span>
+            <span data-i18n="navRecord">Créer</span>
+          </button>
+          <button class="nav-tab" type="button" data-view-target="vault">
+            <span class="icon">⌕</span>
+            <span data-i18n="navVault">Retrouver</span>
+          </button>
+          <button class="nav-tab" type="button" data-view-target="roadmap">
+            <span class="icon">◇</span>
+            <span data-i18n="navLaunch">Lancement</span>
+          </button>
+          <button class="nav-tab" type="button" data-view-target="settings">
+            <span class="icon">⚙</span>
+            <span data-i18n="navSettings">Paramètres</span>
+          </button>
+        </nav>
+
+        <label class="language-picker">
+          <span data-i18n="language">Langue</span>
+          <select id="languageSelect" aria-label="Language">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+      </aside>
+
+      <main>
+        <section class="view active" id="recordView">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="eyebrow">For future me</p>
+              <h1 data-i18n="headline">Un message pour ton futur toi.</h1>
+              <p data-i18n="intro">
+                Enregistre une vidéo ou un vocal pour toi, ta famille ou tes descendants, puis choisis le moment où ce message devra réapparaître.
+              </p>
+            </div>
+            <div class="time-orbit" aria-hidden="true">
+              <div class="orbit-ring"></div>
+              <div class="pulse-card">
+                <span data-i18n="futureDate">Livraison future</span>
+                <strong id="deliveryPreview">2040</strong>
+              </div>
+            </div>
+          </div>
+
+          <form id="messageForm" class="workspace" autocomplete="off">
+            <section class="panel identity-panel" aria-labelledby="identityTitle">
+              <div class="panel-heading">
+                <h2 id="identityTitle" data-i18n="identityTitle">Identité du destinataire</h2>
+                <p data-i18n="identityHint">Ces informations servent à retrouver le message des années plus tard.</p>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  <span data-i18n="firstName">Prénom</span>
+                  <input id="firstName" name="firstName" required maxlength="60" />
+                </label>
+                <label>
+                  <span data-i18n="lastName">Nom</span>
+                  <input id="lastName" name="lastName" required maxlength="60" />
+                </label>
+                <label>
+                  <span data-i18n="birthDate">Date de naissance</span>
+                  <input id="birthDate" name="birthDate" required type="date" />
+                </label>
+                <label>
+                  <span data-i18n="unlockDate">Date d'ouverture</span>
+                  <input id="unlockDate" name="unlockDate" required type="date" />
+                </label>
+              </div>
+
+              <label>
+                <span data-i18n="messageTitle">Titre du message</span>
+                <input id="messageTitle" name="messageTitle" maxlength="90" data-i18n-placeholder="titlePlaceholder" placeholder="Pour moi dans 10 ans" />
+              </label>
+
+              <label>
+                <span data-i18n="writtenNote">Note écrite</span>
+                <textarea id="writtenNote" name="writtenNote" rows="4" maxlength="600" data-i18n-placeholder="notePlaceholder" placeholder="Ce que j'espère que tu n'oublieras pas..."></textarea>
+              </label>
+            </section>
+
+            <section class="panel recorder-panel" aria-labelledby="recordTitle">
+              <div class="panel-heading">
+                <h2 id="recordTitle" data-i18n="recordTitle">Enregistrement</h2>
+                <p data-i18n="recordHint">Choisis vidéo ou vocal. Le prototype conserve les capsules dans ce navigateur.</p>
+              </div>
+
+              <label class="consent-row">
+                <input id="consentCheck" type="checkbox" required />
+                <span data-i18n="consentText">J'accepte que ce message soit conservé selon les règles de confidentialité et puisse être livré à la date choisie.</span>
+              </label>
+
+              <div class="mode-toggle" role="group" aria-label="Recording type">
+                <button class="mode-button active" type="button" data-mode="video" data-i18n="videoMode">Vidéo</button>
+                <button class="mode-button" type="button" data-mode="audio" data-i18n="audioMode">Vocal</button>
+              </div>
+
+              <div class="preview-frame">
+                <video id="livePreview" muted playsinline></video>
+                <audio id="audioPreview" controls hidden></audio>
+                <div class="empty-preview" id="emptyPreview">
+                  <span class="record-dot"></span>
+                  <p data-i18n="previewEmpty">Autorise la caméra ou le micro pour commencer.</p>
+                </div>
+              </div>
+
+              <div class="recorder-actions">
+                <button id="startButton" class="primary-action" type="button" data-i18n="startRecording">Démarrer</button>
+                <button id="stopButton" class="ghost-action" type="button" disabled data-i18n="stopRecording">Arrêter</button>
+                <span id="recordStatus" class="status-text" data-i18n="statusReady">Prêt</span>
+              </div>
+
+              <button class="save-action" type="submit" data-i18n="saveCapsule">Sauver la capsule</button>
+            </section>
+          </form>
+        </section>
+
+        <section class="view" id="vaultView">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="vaultEyebrow">Coffre temporel</p>
+            <h1 data-i18n="vaultTitle">Retrouver un message</h1>
+          </div>
+
+          <section class="panel search-panel">
+            <div class="field-grid compact">
+              <label>
+                <span data-i18n="firstName">Prénom</span>
+                <input id="searchFirstName" maxlength="60" />
+              </label>
+              <label>
+                <span data-i18n="lastName">Nom</span>
+                <input id="searchLastName" maxlength="60" />
+              </label>
+              <label>
+                <span data-i18n="birthDate">Date de naissance</span>
+                <input id="searchBirthDate" type="date" />
+              </label>
+            </div>
+          </section>
+
+          <div id="capsuleList" class="capsule-list" aria-live="polite"></div>
+        </section>
+
+        <section class="view" id="roadmapView">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="launchEyebrow">Commercialisation mondiale</p>
+            <h1 data-i18n="launchTitle">Préparation App Store, Google Play et web</h1>
+          </div>
+
+          <div class="launch-grid">
+            <article class="launch-item">
+              <span>1</span>
+              <h2 data-i18n="launchOneTitle">Identité produit</h2>
+              <p data-i18n="launchOneText">Nom public, sous-titre, catégories, mots-clés, pays de diffusion, captures d'écran et textes localisés.</p>
+            </article>
+            <article class="launch-item">
+              <span>2</span>
+              <h2 data-i18n="launchTwoTitle">Données et confidentialité</h2>
+              <p data-i18n="launchTwoText">Politique de confidentialité, consentement caméra/micro, suppression de compte, export et durée de conservation.</p>
+            </article>
+            <article class="launch-item">
+              <span>3</span>
+              <h2 data-i18n="launchThreeTitle">Sécurité long terme</h2>
+              <p data-i18n="launchThreeText">Chiffrement, stockage redondant, héritiers numériques, preuve d'intégrité et récupération après décès.</p>
+            </article>
+            <article class="launch-item">
+              <span>4</span>
+              <h2 data-i18n="launchFourTitle">Monétisation</h2>
+              <p data-i18n="launchFourText">Freemium, capsules premium, abonnement famille, coffre descendance et achats intégrés conformes aux stores.</p>
+            </article>
+          </div>
+
+          <div class="store-board">
+            <article>
+              <h2>Apple App Store</h2>
+              <ul>
+                <li data-i18n="appleOne">Nom de moins de 30 caractères: ForFutureMe.</li>
+                <li data-i18n="appleTwo">Sous-titre proposé: Messages to Tomorrow.</li>
+                <li data-i18n="appleThree">Privacy Policy publique obligatoire et déclaration des données collectées.</li>
+                <li data-i18n="appleFour">Questionnaire d'âge à compléter, recommandé 12+ à cause du contenu généré par les utilisateurs.</li>
+              </ul>
+            </article>
+            <article>
+              <h2>Google Play</h2>
+              <ul>
+                <li data-i18n="googleOne">Data Safety à renseigner pour identité, audio, vidéo, messages et achats.</li>
+                <li data-i18n="googleTwo">Politique de confidentialité accessible dans l'app et dans Play Console.</li>
+                <li data-i18n="googleThree">Demandes de permissions caméra/micro seulement au moment de l'enregistrement.</li>
+                <li data-i18n="googleFour">Fonctions de signalement et blocage à prévoir si des messages sont partagés entre utilisateurs.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="settingsEyebrow">Paramètres commerciaux</p>
+            <h1 data-i18n="settingsTitle">Ce qu'il faut activer avant publication</h1>
+          </div>
+
+          <div class="settings-grid">
+            <article class="setting-card">
+              <h2 data-i18n="securityTitle">Sécurité</h2>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="securityOne">Chiffrement des capsules au repos et en transit</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="securityTwo">Authentification forte et récupération de compte</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="securityThree">Journal d'accès et preuve d'intégrité</span></label>
+            </article>
+            <article class="setting-card">
+              <h2 data-i18n="privacyTitle">Vie privée</h2>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="privacyOne">Consentement explicite avant caméra et micro</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="privacyTwo">Export des données et suppression de compte</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="privacyThree">Contacts légaux pour confidentialité et support</span></label>
+            </article>
+            <article class="setting-card">
+              <h2 data-i18n="legacyTitle">Descendance</h2>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="legacyOne">Héritiers numériques vérifiés</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="legacyTwo">Déclenchement par date, décès confirmé ou invitation privée</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="legacyThree">Instructions notariales selon les pays</span></label>
+            </article>
+            <article class="setting-card">
+              <h2 data-i18n="businessTitle">Business</h2>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="businessOne">Abonnement famille et stockage longue durée</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="businessTwo">Achats intégrés Apple / Google configurables</span></label>
+              <label class="switch-row"><input type="checkbox" checked disabled /><span data-i18n="businessThree">Localisation des fiches store en 5 langues</span></label>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

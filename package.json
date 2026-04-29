@@ -1,0 +1,9 @@
+{
+  "name": "forfutureme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A commercial-ready future-message app prototype for voice and video memories.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
